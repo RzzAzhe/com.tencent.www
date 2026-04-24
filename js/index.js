@@ -48,6 +48,19 @@ $(function () {
 
     // 监听滚动事件
     let windowTop = 0;
+    function getHeaderBgColor() {
+        var theme = localStorage.getItem('siteTheme') || 'auto';
+        if (theme === 'dark') {
+            return '#2d2d2d';
+        } else if (theme === 'light') {
+            return '#fff';
+        } else {
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                return '#2d2d2d';
+            }
+            return '#fff';
+        }
+    }
     $(window).scroll(function () {
         let v = $(this).scrollTop();
         if (v == 0) {
@@ -57,7 +70,7 @@ $(function () {
             $('.logo a').removeClass('logo_show');
             $('.head-nav .nav-item>.title').removeClass('title_hover');
         } else {
-            $('.wrap-head').css('backgroundColor', '#fff');
+            $('.wrap-head').css('backgroundColor', getHeaderBgColor());
             $('.logo a').addClass('logo_show');
             $('.head-nav .nav-item>.title').addClass('title_hover');
             $('.head-con .lang').addClass('lang_show');
