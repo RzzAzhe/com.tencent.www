@@ -319,6 +319,7 @@ $(function () {
         '员工': 'Careers', '人才发展': 'Talent Development', '腾讯学院': 'Tencent Academy',
         '工作环境': 'Work Environment', '员工活动': 'Employee Activities',
         '企业责任': 'Corporate Responsibility', '全球战役': 'Global COVID-19 Response',
+        '全球战疫 一起行动': 'Global COVID-19 Response',
         '践行承诺': 'Keeping Promises', '支持善举': 'Supporting Good Causes',
         '鼓励创新': 'Encouraging Innovation', '企业社会责任报告': 'CSR Report',
         '投资者': 'Investors', '财务新闻': 'Financial News', '公告及财务报告': 'Announcements & Reports',
@@ -339,6 +340,7 @@ $(function () {
         '公益': 'Charity', '共生未来': 'Future Together', '滑动': 'Scroll',
         '腾讯是一家以互联网为基础的平台公司，': 'Tencent is an internet-based platform company.',
         '通过技术丰富互联网用户的生活，助力企业数字化升级。': 'Enriching internet users\' lives through technology and empowering enterprises with digital upgrades.',
+        '我们的使命是"用户为本 科技向善"。': 'Our mission is "Value for Users, Tech for Good".',
         '我们的使命是"用户为本 科技向善"。': 'Our mission is "Value for Users, Tech for Good".',
         '公司简介': 'About Tencent', '企业文化': 'Corporate Culture', '办公地点': 'Locations',
         '连接用户与生活': 'Connecting Users & Life', '让生活更便捷更多彩': 'Making life easier and more colorful',
@@ -363,7 +365,26 @@ $(function () {
         '技术工程事业群总裁': 'President of TEG', '集团市场与全球品牌主席': 'Chairman of Global Marketing',
         '首席探索官': 'Chief Exploration Officer', '集团高级副总裁': 'Senior Vice President',
         '首席财务官': 'Chief Financial Officer', '高级管理顾问': 'Senior Management Advisor',
-        '腾讯学院': 'Tencent Academy', '企业发展事业群': 'Corporate Development Group'
+        '腾讯学院': 'Tencent Academy', '企业发展事业群': 'Corporate Development Group',
+        '在新冠肺炎疫情之战中，腾讯秉持科技向善，以互联网科技的力量，通过我们的技术和产品为全球战疫提供支持。': 'Amid the COVID-19 pandemic, Tencent upholds "Tech for Good" and uses the power of internet technology to support the global response through our technologies and products.',
+        '99 公益日': '99 Charity Day',
+        '每年一度于9月举行的全民公益活动，透过网上平台将大众在活动期间网上作出的捐款进行匹配。': 'An annual nationwide charity event held in September, matching online donations made by the public during the event through online platforms.',
+        '腾讯长城保护项目': 'Tencent Great Wall Protection Project',
+        '腾讯公益慈善基金会与中国文物保护基金会共同合作，吸引公众关注和参与长城保护的文化遗产类公益项目。': 'A cultural heritage charity project in collaboration between Tencent Charity Foundation and China Foundation for Cultural Heritage Conservation, attracting public attention and participation in Great Wall protection.',
+        '腾讯为村': 'Tencent Weicun',
+        '根据乡村使用场景定制微信公众号，形成由村、乡镇、区县、州市组成的公众号集群服务村民，打造手机上的"为村服务中心"。': 'Custom WeChat Official Accounts for rural usage scenarios, forming a cluster of accounts covering villages, towns, districts, and cities to serve villagers, creating a "Village Service Center" on mobile phones.',
+        '根据乡村使用场景定制微信公众号，形成由村、乡镇、区县、州市组成的公众号集群服务村民，打造手机上的"为村服务中心"。': 'Custom WeChat Official Accounts for rural usage scenarios, forming a cluster of accounts covering villages, towns, districts, and cities to serve villagers, creating a "Village Service Center" on mobile phones.',
+        '连接人与人，提供功能丰富的即时通信和社交平台，让沟通更便捷。': 'Connecting people, providing feature-rich instant messaging and social platforms for more convenient communication.',
+        '基于优质内容，以技术为驱动引擎，探索社交和内容融合的下一代形态。': 'Based on premium content, using technology as the driving engine to explore the next generation of social and content integration.',
+        '连接用户、商户和金融机构，提供安全、专业、便捷的金融产品与服务。': 'Connecting users, merchants, and financial institutions, providing secure, professional, and convenient financial products and services.',
+        '提供多种工具性软件，帮助用户快速直接解决各项具体需求。': 'Providing various utility software to help users quickly and directly solve specific needs.',
+        '大数据营销平台，汇聚腾讯全量应用场景，提供一体化数字化营销方案。': 'Big data marketing platform, integrating all Tencent application scenarios, providing integrated digital marketing solutions.',
+        '提供领先的云产品与云服务，辅助企业走向数字化和全球化。': 'Providing leading cloud products and services, assisting enterprises in digitalization and globalization.',
+        '通过云、AI、大数据分析、安全、支付、小程序、LBS等互联网前沿技术和产品，打造智慧产业方案，助力产业数字化升级。': 'Through cutting-edge internet technologies and products such as Cloud, AI, Big Data Analytics, Security, Payment, Mini Programs, and LBS, creating smart industry solutions to empower industry digital upgrade.',
+        '运用多种技术资产，提升人工智能实力，惠及人类和世界。': 'Utilizing various technology assets to enhance AI capabilities for the benefit of humanity and the world.',
+        '通过腾讯云物联网，致力提供IoT全栈产品和解决方案。': 'Through Tencent Cloud IoT, committed to providing full-stack IoT products and solutions.',
+        '腾讯多媒体实验室专注音视频通信技术的前瞻性研究。': 'Tencent Multimedia Lab focuses on forward-looking research in audio and video communication technologies.',
+        '携手合作伙伴探索未来和相关技术，帮助解决全球在食物、能源和水源方面的挑战。': 'Working with partners to explore future technologies, helping address global challenges in food, energy, and water.'
     };
 
     // 按文本长度排序的英文映射（长文本优先）
@@ -371,9 +392,14 @@ $(function () {
         return b.length - a.length;
     });
 
+    // 这些是只能精确匹配的短文本（避免部分替换）
+    var exactMatchOnlyKeys = ['简', '繁', 'EN', '简介', '业务', '员工', '媒体', '年', '月', '连接', '你我', '企业', '科技', '公益', '滑动', '工具'];
+
     function switchLanguage(lang) {
         currentLang = lang;
         localStorage.setItem('siteLanguage', lang);
+        
+        $('body').removeClass('lang-zh-cn lang-zh-tw lang-en').addClass('lang-' + lang);
         
         $('.lang a').removeClass('current');
         if (lang === 'zh-cn') {
@@ -408,14 +434,41 @@ $(function () {
             for (var i = 0; i < originalTextNodes.length; i++) {
                 var item = originalTextNodes[i];
                 if (item.node && item.node.parentNode) {
-                    var text = item.originalValue.trim();
-                    var translated = item.originalValue;
+                    var originalText = item.originalValue;
+                    var normalizedText = originalText
+                        .replace(/[\u201C\u201D]/g, '"')
+                        .replace(/[\u2018\u2019]/g, "'");
+                    var trimmedText = normalizedText.trim();
+                    var translated = originalText;
+                    var matched = false;
                     
                     for (var j = 0; j < sortedEnKeys.length; j++) {
                         var key = sortedEnKeys[j];
-                        if (text === key || text.indexOf(key) !== -1) {
-                            var regex = new RegExp(key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g');
-                            translated = translated.replace(regex, enFullMap[key]);
+                        var normalizedKey = key
+                            .replace(/[\u201C\u201D]/g, '"')
+                            .replace(/[\u2018\u2019]/g, "'");
+                        
+                        if (trimmedText === normalizedKey) {
+                            translated = enFullMap[key];
+                            matched = true;
+                            break;
+                        }
+                    }
+                    
+                    if (!matched) {
+                        for (var j = 0; j < sortedEnKeys.length; j++) {
+                            var key = sortedEnKeys[j];
+                            var normalizedKey = key
+                                .replace(/[\u201C\u201D]/g, '"')
+                                .replace(/[\u2018\u2019]/g, "'");
+                            
+                            if (exactMatchOnlyKeys.indexOf(key) === -1) {
+                                if (trimmedText.indexOf(normalizedKey) !== -1) {
+                                    var regex = new RegExp(normalizedKey.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g');
+                                    var normalizedTranslated = normalizedText.replace(regex, enFullMap[key]);
+                                    translated = normalizedTranslated;
+                                }
+                            }
                         }
                     }
                     

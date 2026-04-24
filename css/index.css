@@ -786,4 +786,80 @@
   background-size: 100% 100%;
   margin-left: 3px;
 }
+
+body.lang-en .tenet {
+  font-size: 20px;
+}
+
+body.lang-en .tenet > p {
+  line-height: 48px;
+}
+
+body.lang-en .cpy-details a > span {
+  font-size: 26px;
+}
+
+body.lang-en .connect-tab li h3 {
+  font-size: 26px;
+  left: 80px;
+}
+
+body.lang-en .connect-tab li p {
+  font-size: 14px;
+  left: 80px;
+}
+
+body.lang-en .connect-tab li .icon_arrow_r {
+  left: 80px;
+}
+
+body.lang-en .connect-tab li.current h3 {
+  left: 100px;
+}
+
+body.lang-en .connect-tab li.current h3:after {
+  left: -50px;
+}
+
+body.lang-en .connect-tab li.current p {
+  left: 100px;
+}
+
+body.lang-en .connect-tab li.current .icon_arrow_r {
+  left: 100px;
+}
+
+body.lang-en .connect-con .con h4 {
+  font-size: 22px;
+  bottom: 50px;
+}
+
+body.lang-en .connect-con .con p {
+  font-size: 14px;
+  margin-right: 20px;
+}
+
+body.lang-en .connect-con a:hover h4 {
+  bottom: 120px;
+}
+
+body.lang-en .connect-con a:hover p {
+  bottom: 30px;
+}
+
+body.lang-en .rspbve-txt > h3 {
+  font-size: 32px;
+}
+
+body.lang-en .rspbve-txt > p {
+  font-size: 18px;
+}
+
+body.lang-en .slide-list h4 {
+  font-size: 22px;
+}
+
+body.lang-en .slide-list p {
+  font-size: 14px;
+}
 /*# sourceMappingURL=index.css.map */
