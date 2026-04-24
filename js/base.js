@@ -535,4 +535,211 @@ $(function () {
         });
     });
 
+    var currentTheme = localStorage.getItem('siteTheme') || 'auto';
+    var currentFontSize = localStorage.getItem('siteFontSize') || 'medium';
+
+    function applyTheme(theme) {
+        currentTheme = theme;
+        localStorage.setItem('siteTheme', theme);
+        
+        $('.theme-toggle .theme-btn').removeClass('current');
+        $('.theme-toggle .theme-btn[data-theme="' + theme + '"]').addClass('current');
+        
+        $('body').removeClass('light-mode dark-mode');
+        
+        if (theme === 'light') {
+            $('body').addClass('light-mode');
+            applyLightTheme();
+        } else if (theme === 'dark') {
+            $('body').addClass('dark-mode');
+            applyDarkTheme();
+        } else {
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                $('body').addClass('dark-mode');
+                applyDarkTheme();
+            } else {
+                $('body').addClass('light-mode');
+                applyLightTheme();
+            }
+        }
+    }
+
+    function applyDarkTheme() {
+        $('body').css({
+            'background-color': '#1a1a1a',
+            'color': '#e0e0e0'
+        });
+        $('.wrap-footer').css({
+            'background-color': '#2d2d2d'
+        });
+        $('.wrap-footer .follow_us p, .wrap-footer h3, .wrap-footer a, .wrap-footer .copyright, .wrap-footer .links a').css({
+            'color': '#b0b0b0'
+        });
+        $('.wrap-footer .follow_us').css({
+            'border-bottom-color': '#444'
+        });
+        $('.head-show').css({
+            'background-color': '#2d2d2d'
+        });
+        $('.tenet').css({
+            'color': '#b0b0b0'
+        });
+    }
+
+    function applyLightTheme() {
+        $('body').css({
+            'background-color': '',
+            'color': ''
+        });
+        $('.wrap-footer').css({
+            'background-color': ''
+        });
+        $('.wrap-footer .follow_us p, .wrap-footer h3, .wrap-footer a, .wrap-footer .copyright, .wrap-footer .links a').css({
+            'color': ''
+        });
+        $('.wrap-footer .follow_us').css({
+            'border-bottom-color': ''
+        });
+        $('.head-show').css({
+            'background-color': ''
+        });
+        $('.tenet').css({
+            'color': ''
+        });
+    }
+
+    $('.theme-btn').click(function() {
+        var theme = $(this).data('theme');
+        applyTheme(theme);
+    });
+
+    if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+            if (currentTheme === 'auto') {
+                if (e.matches) {
+                    $('body').addClass('dark-mode').removeClass('light-mode');
+                    applyDarkTheme();
+                } else {
+                    $('body').addClass('light-mode').removeClass('dark-mode');
+                    applyLightTheme();
+                }
+            }
+        });
+    }
+
+    function applyFontSize(size) {
+        currentFontSize = size;
+        localStorage.setItem('siteFontSize', size);
+        
+        $('.font-size .font-btn').removeClass('current');
+        $('.font-size .font-btn[data-size="' + size + '"]').addClass('current');
+        
+        $('body').removeClass('font-small font-medium font-large');
+        $('body').addClass('font-' + size);
+        
+        var baseSize = 14;
+        if (size === 'small') {
+            baseSize = 12;
+        } else if (size === 'large') {
+            baseSize = 16;
+        }
+        
+        $('body').css('font-size', baseSize + 'px');
+        $('.tenet').css('font-size', (baseSize + 10) + 'px');
+        $('.connect-tab li h3').css('font-size', (baseSize + 16) + 'px');
+        $('.connect-tab li p').css('font-size', (baseSize + 2) + 'px');
+        $('.wrap-footer h3').css('font-size', (baseSize + 6) + 'px');
+        $('.wrap-footer a, .wrap-footer .copyright').css('font-size', baseSize + 'px');
+    }
+
+    $('.font-btn').click(function() {
+        var size = $(this).data('size');
+        applyFontSize(size);
+    });
+
+    var searchKeywords = {
+        '简介': './about.html',
+        '公司简介': './about.html#about-con-1',
+        '愿景': './about.html#about-con-2',
+        '使命': './about.html#about-con-2',
+        '发展历程': './about.html#about-con-3',
+        '业务架构': './about.html#about-con-4',
+        '管理团队': './about.html#about-con-5',
+        '企业文化': './about.html#about-con-6',
+        '办公地点': './about.html#about-con-7',
+        '业务': './business.html',
+        '面向用户': './business.html',
+        '面向企业': './business_to-b.html',
+        '创新科技': './business_innovation.html',
+        '员工': './employees.html',
+        '人才发展': './employees.html#staff-con-1',
+        '腾讯学院': './employees.html#staff-con-2',
+        '工作环境': './employees.html#staff-con-3',
+        '员工活动': './employees.html#staff-con-4',
+        '企业责任': './responsibility.html',
+        '全球战疫': './responsibility.html#respon-con-0',
+        '践行承诺': './responsibility.html#respon-con-1',
+        '支持善举': './responsibility.html#respon-con-2',
+        '鼓励创新': './responsibility.html#respon-con-3',
+        '社会责任报告': './responsibility.html#respon-con-4',
+        '投资者': './investors.html',
+        '财务新闻': './investors.html#investors-con-1',
+        '公告': './investors.html#investors-con-2',
+        '财务报告': './investors.html#investors-con-2',
+        '业绩电话会': './investors.html#investors-con-3',
+        '路演': './investors.html#investors-con-3',
+        '投资者工具包': './investors.html#investors-con-4',
+        '证券': './investors.html#investors-con-5',
+        '债券': './investors.html#investors-con-5',
+        '企业管治': './investors.html#investors-con-6',
+        '媒体': './media.html',
+        '企业动态': './media.html#media-con-1',
+        '腾讯视角': './media.html#media-con-3',
+        '媒体资料库': './media.html#media-con-4',
+        '联系我们': './enquiry.html',
+        '客户服务': './enquiry.html',
+        '合作洽谈': './enquiry.html',
+        '招聘': './employees.html',
+        '加入我们': './employees.html',
+        'about': './about.html',
+        'business': './business.html',
+        'careers': './employees.html',
+        'responsibility': './responsibility.html',
+        'investors': './investors.html',
+        'media': './media.html',
+        'contact': './enquiry.html'
+    };
+
+    function performSearch(keyword) {
+        if (!keyword || keyword.trim() === '') {
+            return;
+        }
+        
+        keyword = keyword.trim().toLowerCase();
+        
+        for (var key in searchKeywords) {
+            if (key.toLowerCase().indexOf(keyword) !== -1 || keyword.indexOf(key.toLowerCase()) !== -1) {
+                window.location.href = searchKeywords[key];
+                return;
+            }
+        }
+        
+        alert('未找到相关内容，请尝试其他关键词');
+    }
+
+    $('#searchBtn').click(function() {
+        var keyword = $('#searchInput').val();
+        performSearch(keyword);
+    });
+
+    $('#searchInput').keypress(function(e) {
+        if (e.which === 13) {
+            var keyword = $(this).val();
+            performSearch(keyword);
+        }
+    });
+
+    applyTheme(currentTheme);
+    applyFontSize(currentFontSize);
+
 })
