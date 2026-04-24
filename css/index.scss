@@ -754,3 +754,100 @@
 }
 
 // 页脚部分 base.css
+
+// 英文模式布局调整
+body.lang-en {
+    .tenet {
+        font-size: 20px;
+
+        >p {
+            line-height: 48px;
+        }
+    }
+
+    .cpy-details {
+        a > span {
+            font-size: 26px;
+        }
+    }
+
+    .connect-tab {
+        li {
+            h3 {
+                font-size: 26px;
+                left: 80px;
+            }
+
+            p {
+                font-size: 14px;
+                left: 80px;
+            }
+
+            .icon_arrow_r {
+                left: 80px;
+            }
+
+            &.current {
+                h3 {
+                    left: 100px;
+
+                    &:after {
+                        left: -50px;
+                    }
+                }
+
+                p {
+                    left: 100px;
+                }
+
+                .icon_arrow_r {
+                    left: 100px;
+                }
+            }
+        }
+    }
+
+    .connect-con {
+        .con {
+            h4 {
+                font-size: 22px;
+                bottom: 50px;
+            }
+
+            p {
+                font-size: 14px;
+                margin-right: 20px;
+            }
+        }
+
+        a:hover {
+            h4 {
+                bottom: 120px;
+            }
+
+            p {
+                bottom: 30px;
+            }
+        }
+    }
+
+    .rspbve-txt {
+        >h3 {
+            font-size: 32px;
+        }
+
+        >p {
+            font-size: 18px;
+        }
+    }
+
+    .slide-list {
+        h4 {
+            font-size: 22px;
+        }
+
+        p {
+            font-size: 14px;
+        }
+    }
+}

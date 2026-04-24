@@ -419,3 +419,26 @@
         box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
     }
 }
+
+// 英文模式布局调整
+body.lang-en {
+    .head-nav {
+        width: 800px;
+
+        .nav-item {
+            margin-left: 50px;
+
+            >.title {
+                font-size: 14px;
+            }
+        }
+    }
+
+    .join_us,
+    .contact_us,
+    .legal_info {
+        li > a {
+            font-size: 14px;
+        }
+    }
+}

@@ -425,4 +425,22 @@
   -webkit-box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
           box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
 }
+
+body.lang-en .head-nav {
+  width: 800px;
+}
+
+body.lang-en .head-nav .nav-item {
+  margin-left: 50px;
+}
+
+body.lang-en .head-nav .nav-item > .title {
+  font-size: 14px;
+}
+
+body.lang-en .join_us li > a,
+body.lang-en .contact_us li > a,
+body.lang-en .legal_info li > a {
+  font-size: 14px;
+}
 /*# sourceMappingURL=base.css.map */
