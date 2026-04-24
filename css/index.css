@@ -281,7 +281,8 @@
 }
 
 .connect-hook {
-  width: 1440px;
+  width: 100%;
+  max-width: 1600px;
   height: 780px;
   margin: 0px auto;
 }
@@ -535,7 +536,8 @@
 }
 
 .rspbve-area {
-  width: 1280px;
+  width: 100%;
+  max-width: 1440px;
   height: 620px;
   margin: 0px auto 84px;
   position: relative;
