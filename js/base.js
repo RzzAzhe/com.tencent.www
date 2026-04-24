@@ -537,6 +537,7 @@ $(function () {
 
     var currentTheme = localStorage.getItem('siteTheme') || 'auto';
     var currentFontSize = localStorage.getItem('siteFontSize') || 'medium';
+    var originalHeaderBg = $('.wrap-head').css('background-color');
 
     function applyTheme(theme) {
         currentTheme = theme;
@@ -569,6 +570,9 @@ $(function () {
             'background-color': '#1a1a1a',
             'color': '#e0e0e0'
         });
+        $('.wrap-head').css({
+            'background-color': '#2d2d2d'
+        });
         $('.wrap-footer').css({
             'background-color': '#2d2d2d'
         });
@@ -590,6 +594,9 @@ $(function () {
         $('body').css({
             'background-color': '',
             'color': ''
+        });
+        $('.wrap-head').css({
+            'background-color': originalHeaderBg
         });
         $('.wrap-footer').css({
             'background-color': ''
